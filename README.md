@@ -2,9 +2,7 @@
 
 A trainer for the names and sounds of 27 Hebrew letters. Runs offline in the browser.
 
-[Open the app](https://goyzl0p.github.io/alphabet_trainer) · [Русская версия](README_RU.md)
-
-<img src="screenshot.png" width="320" alt="Alphabet trainer">
+[Open the app](https://goyzl0p.github.io/alphabet_trainer)
 
 ## What is inside
 
