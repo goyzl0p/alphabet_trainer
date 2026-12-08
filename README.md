@@ -1,8 +1,12 @@
-# Hebrew · Alphabet
+<div align="center">
 
-A trainer for the names and sounds of 27 Hebrew letters. Runs offline in the browser.
+<img src="assets/hero.svg" width="100%" alt="Hebrew · Alphabet">
 
-[Open the app](https://goyzl0p.github.io/alphabet_trainer)
+[![Live](https://img.shields.io/badge/live-open-c8654d?style=flat-square)](https://goyzl0p.github.io/alphabet_trainer)
+![Offline](https://img.shields.io/badge/offline-yes-6b8e4e?style=flat-square)
+![No build](https://img.shields.io/badge/build-none-2d7d8c?style=flat-square)
+
+</div>
 
 ## What is inside
 
@@ -39,19 +43,6 @@ A trainer for the names and sounds of 27 Hebrew letters. Runs offline in the bro
 - Final forms: on / off.
 - Timer: on / off.
 - Reset progress.
-
-## For developers
-
-<details>
-<summary>Files and storage</summary>
-
-- `index.html`, `css/style.css`, `js/app.js`. No build step, no dependencies.
-- `localStorage`:
-  - `hebrew_alphabet_trainer_v1` — settings, score, letter statistics;
-  - `hebrew_theme_v1` — theme, shared with the other apps.
-- Progress lives only in the browser.
-
-</details>
 
 ## Limits
 
