@@ -1,6 +1,6 @@
 # Hebrew · Alphabet — Letter Trainer
 
-[Open the app](https://websamurai01.github.io/alphabet_trainer) · [Русская версия](README_RU.md)
+[Open the app](https://goyzl0p.github.io/alphabet_trainer) · [Русская версия](README_RU.md)
 
 An offline trainer for learning the names and sounds of the Hebrew letters. It runs in a modern browser with no installation, build step, or internet connection.
 
@@ -8,7 +8,7 @@ An offline trainer for learning the names and sounds of the Hebrew letters. It r
 
 ## Quick start
 
-1. [Open the app](https://websamurai01.github.io/alphabet_trainer)
+1. [Open the app](https://goyzl0p.github.io/alphabet_trainer)
 2. The app starts in **untimed mode** by default, so you can answer at your own pace.
 3. Type the letter name or sound into the field below the large letter card.
 4. Answers are checked instantly; pressing Enter is optional.
