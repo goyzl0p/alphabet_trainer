@@ -1,193 +1,61 @@
-# Hebrew · Alphabet — Letter Trainer
+# Hebrew · Alphabet
+
+A trainer for the names and sounds of 27 Hebrew letters. Runs offline in the browser.
 
 [Open the app](https://goyzl0p.github.io/alphabet_trainer) · [Русская версия](README_RU.md)
 
-An offline trainer for learning the names and sounds of the Hebrew letters. It runs in a modern browser with no installation, build step, or internet connection.
+<img src="screenshot.png" width="320" alt="Alphabet trainer">
 
----
+## What is inside
+
+- 27 forms: 22 letters and 5 final forms.
+- Two modes: letter names and sounds.
+- A timer per letter, score, streak and mistake repetition.
+- An Alphabet tab with accuracy for every letter.
 
 ## Quick start
 
-1. [Open the app](https://goyzl0p.github.io/alphabet_trainer)
-2. The app starts in **untimed mode** by default, so you can answer at your own pace.
-3. Type the letter name or sound into the field below the large letter card.
-4. Answers are checked instantly; pressing Enter is optional.
-5. Switch between **Letter names** and **Sounds**, and between the **Quiz** and **Alphabet** tabs.
+1. Open the app.
+2. Type the name or the sound of the letter under the card.
+3. The answer is checked at once; Enter is optional.
+4. Switch the mode, tab and timer in the header.
 
-The file can also be hosted on any static web server.
+## Quiz
 
----
+- **Names:** `alef`, `bet`, `gimel`. Common spellings are accepted.
+- **Sounds:** `b`, `sh`, `tz`. For letters with two readings any is accepted.
+- **Timer:** off by default, 1–10 seconds per letter.
+- A mistake or the end of time shows the answer and resets the streak.
+- Wrong letters return to the repetition queue.
 
-## Quiz tab
+## Alphabet
 
-### Modes
+- 27 cards: letter, name, sound, accuracy.
+- Colour: green ≥ 80%, teal 50–79%, red < 50%.
+- Sort: in order, hardest first, easiest first.
 
-**Letter names**
-- The app shows a letter; type its name in the selected input script.
-- English mode examples: `alef`, `bet`, `gimel`.
-- Common spelling variants are accepted, such as `beit`, `gimmel`, `tzadi`, and `aleph`.
+## Settings
 
-**Sounds**
-- The app shows a letter; type its sound.
-- English mode examples: `b`, `sh`, `ts`.
-- For letters with two readings, either reading is accepted.
-- In English mode, ח and כ also accept `kh` and `ch`.
+- Interface language: Russian or English.
+- Theme: light or dark.
+- Final forms: on / off.
+- Timer: on / off.
+- Reset progress.
 
-### Answer validation
+## For developers
 
-- An exact match with any accepted answer is correct.
-- If the typed text stops being a valid prefix of every accepted answer, it is marked wrong immediately.
-- Enter submits the current input; if it is not correct, the right answer is shown.
-- **Show answer** reveals the answer and records a mistake.
+<details>
+<summary>Files and storage</summary>
 
-### Timer
+- `index.html`, `css/style.css`, `js/app.js`. No build step, no dependencies.
+- `localStorage`:
+  - `hebrew_alphabet_trainer_v1` — settings, score, letter statistics;
+  - `hebrew_theme_v1` — theme, shared with the other apps.
+- Progress lives only in the browser.
 
-- The timer is **off by default**.
-- The **Timer: off / Timer: on** button switches the mode.
-- With the timer on:
-  - a 1–10 second “time per letter” slider appears;
-  - a countdown bar shifts from green to gold to red.
-- When time runs out, the answer is counted as a mistake and the correct answer is shown.
-- Turning the timer off stops the countdown and hides the slider and bar.
-- The timer preference is saved between visits.
+</details>
 
-### Score, streak, and repetition
+## Limits
 
-- Each correct answer gives **+10 points**.
-- A mistake or timeout resets the current streak.
-- High score and best streak are saved.
-- Missed letters return to a spaced-repetition (SRS) queue after a couple of rounds.
-- Session accuracy is shown below the input.
-- The header progress shows mastered letters: a letter is mastered after at least 3 attempts with accuracy of 70% or higher.
-
-### Alphabet HUD
-
-A compact strip of letters sits below the input:
-
-- grey — not trained yet;
-- green — high accuracy;
-- teal — medium accuracy;
-- red — low accuracy;
-- the current letter has an outline and is slightly raised.
-
-### Final forms
-
-- **Finals: off / Finals: on** adds the five final forms (ך ם ן ף ץ) to the quiz and HUD.
-- In name mode, use their full names: `kaf sofit`, `mem sofit`, `nun sofit`, `pe sofit`, `tsadi sofit`.
-- In sound mode they accept the same sounds as their regular forms.
-
----
-
-## Alphabet tab
-
-- Shows all **27 forms**: 22 basic letters and 5 final forms.
-- Each card displays:
-  - the letter;
-  - its name;
-  - its sound;
-  - an accuracy bar and percentage.
-- Border colors reflect accuracy:
-  - green — 80% or higher;
-  - teal — 50–79%;
-  - red — below 50%.
-- Hover, or long-press on a phone, to see a tooltip with the name, sound, and a short note.
-- The sort button cycles through:
-  - standard order;
-  - hardest first;
-  - easiest first.
-- The finals button here also toggles final forms in the quiz.
-
----
-
-## Interface language
-
-Two flags in the top-right corner:
-
-- 🇷🇺 — Russian interface with Cyrillic input;
-- 🇺🇸 — English interface with Latin input.
-
-Switching the language changes:
-
-- all labels, hints, and buttons;
-- the expected input script;
-- letter names and sounds;
-- timer, theme, and accuracy text.
-
-The choice is saved and restored on the next visit.
-
----
-
-## Dark theme
-
-The button in the top-left corner:
-
-- 🌙 — enable the dark theme;
-- ☀️ — return to the light theme.
-
-The theme:
-
-- is saved in `localStorage`;
-- uses the shared key `hebrew_theme_v1` with the “Hebrew · 100 words” app (both pick it up when they share the same storage origin);
-- follows `prefers-color-scheme` when no preference has been saved yet;
-- is applied before the page paints, so there is no light-theme flash.
-
----
-
-## Typing and shortcuts
-
-- The input is focused automatically.
-- A physical keyboard can be used.
-- Enter is optional, but submits the answer and reveals the result.
-- If focus is lost, start typing and the input will regain focus.
-- On a phone, use the on-screen keyboard and switch it to the Russian or Latin layout matching the selected language.
-
----
-
-## Saving and reset
-
-Saved data:
-
-- score, high score, and best streak;
-- per-letter statistics;
-- settings: language, mode, finals, timer, time limit, sorting;
-- theme (stored under a separate shared key).
-
-The **Reset progress** button at the bottom:
-
-- clears statistics and records;
-- returns the interface language to Russian;
-- turns the timer and finals off;
-- resets sorting;
-- keeps the theme.
-
-A confirmation is requested before resetting.
-
----
-
-## FAQ
-
-**Why is there no sound?**
-The app intentionally does not use speech synthesis. Only short audio beeps and vibration remain. Make sure the device is not muted and the browser is allowed to play audio.
-
-**Will progress persist in private browsing?**
-Private mode or blocked `localStorage` may prevent progress from surviving after the tab is closed.
-
-**Does it work offline?**
-Yes. All code, styles, and data live in files next to `index.html`.
-
-**Why was my letter marked wrong immediately?**
-The typed text stopped being a valid prefix of every accepted answer. For example, `alp` for “alef” fails immediately. This is intentional instant feedback.
-
-**What is the difference between session accuracy and header progress?**
-Session accuracy covers only the current run. Header progress is long-term mastery based on saved per-letter statistics.
-
----
-
-## Technical notes
-
-- No dependencies, no build step: `index.html`, `css/style.css`, `js/app.js`.
-- Vanilla JavaScript.
-- `localStorage` keys:
-  - `hebrew_alphabet_trainer_v1` — settings, score, and letter statistics;
-  - `hebrew_theme_v1` — theme (shared with the word trainer).
-- Supported in modern Chrome, Edge, Firefox, Safari, and mobile browsers.
+- No speech synthesis: only short sounds and vibration.
+- Progress may not survive in a private window.
