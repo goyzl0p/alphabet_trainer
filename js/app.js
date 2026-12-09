@@ -200,7 +200,7 @@
   const subtabEls = Array.prototype.slice.call(document.querySelectorAll('.subtab'));
   const progressFill = $('progress-fill');
   const progressText = $('progress-text');
-  const modeHint = $('mode-hint');
+
   const statScore = $('stat-score');
   const statStreak = $('stat-streak');
   const statBest = $('stat-best');
@@ -219,7 +219,6 @@
   const quizGlyph = $('quiz-glyph');
   const quizAnswer = $('quiz-answer');
   const quizInput = $('quiz-input');
-  const inputHint = $('input-hint');
   const skipBtn = $('btn-skip');
   const autoCheckBtn = $('btn-autocheck');
   const checkBtn = $('btn-check');
@@ -255,10 +254,6 @@
       tabAlpha: 'Алфавит',
       names: 'Имена букв',
       sounds: 'Звуки',
-      modeHintName: 'Печатай имя буквы по-русски — ответ проверяется мгновенно',
-      modeHintSound: 'Печатай звук буквы по-русски — например «б», «ш», «ц»',
-      inputHintName: '⌨️ Русская раскладка · Enter не нужен',
-      inputHintSound: '⌨️ Один звук · Enter не нужен',
       score: 'Очки',
       streak: 'Серия',
       best: 'Рекорд',
@@ -295,12 +290,6 @@
       nikudOn: 'Никуд: вкл',
       nikudNameHint: 'Никуд доступен только в режиме «Звуки»',
       finalsNikudHint: 'С никудом софитные формы недоступны',
-      inputHintSyllable: '⌨️ Согласная + гласная · Enter не нужен',
-      modeHintSyllable: 'Печатай слог по-русски — например «ба», «ми»',
-      modeHintManualName: 'Печатай имя буквы по-русски — затем Enter или «Проверить»',
-      modeHintManualSound: 'Печатай звук буквы по-русски — затем Enter или «Проверить»',
-      modeHintManualSyllable: 'Печатай слог по-русски — затем Enter или «Проверить»',
-      inputHintManual: '⌨️ Нажми Enter или «Проверить»',
       autoCheckOn: 'Автопринятие: вкл',
       autoCheckOff: 'Автопринятие: выкл',
       checkAnswer: 'Проверить',
@@ -312,10 +301,6 @@
       tabAlpha: 'Alphabet',
       names: 'Letter names',
       sounds: 'Sounds',
-      modeHintName: 'Type the letter name in Latin letters — answers check instantly',
-      modeHintSound: 'Type the letter sound in Latin letters — e.g. “b”, “sh”, “ts”',
-      inputHintName: '⌨️ Latin keyboard · no Enter needed',
-      inputHintSound: '⌨️ One sound · no Enter needed',
       score: 'Score',
       streak: 'Streak',
       best: 'Best',
@@ -352,12 +337,6 @@
       nikudOn: 'Niqqud: on',
       nikudNameHint: 'Niqqud is available in “Sounds” mode only',
       finalsNikudHint: 'Final forms are unavailable with niqqud',
-      inputHintSyllable: '⌨️ Consonant + vowel · no Enter needed',
-      modeHintSyllable: 'Type the syllable in Latin letters — e.g. “ba”, “mi”',
-      modeHintManualName: 'Type the letter name in Latin letters — then press Enter or “Check”',
-      modeHintManualSound: 'Type the letter sound in Latin letters — then press Enter or “Check”',
-      modeHintManualSyllable: 'Type the syllable in Latin letters — then press Enter or “Check”',
-      inputHintManual: '⌨️ Press Enter or “Check”',
       autoCheckOn: 'Auto-accept: on',
       autoCheckOff: 'Auto-accept: off',
       checkAnswer: 'Check',
@@ -819,17 +798,7 @@
   }
 
   function updateModeUI() {
-    const isName = store.settings.mode === 'name';
-    const nikud = nikudActive();
-    const autoCheck = !!store.settings.autoCheck;
     quizInput.lang = lang() === 'en' ? 'en' : 'ru';
-    if (autoCheck) {
-      modeHint.textContent = t(nikud ? 'modeHintSyllable' : (isName ? 'modeHintName' : 'modeHintSound'));
-      inputHint.textContent = t(nikud ? 'inputHintSyllable' : (isName ? 'inputHintName' : 'inputHintSound'));
-    } else {
-      modeHint.textContent = t(nikud ? 'modeHintManualSyllable' : (isName ? 'modeHintManualName' : 'modeHintManualSound'));
-      inputHint.textContent = t('inputHintManual');
-    }
     subtabEls.forEach(function (el) {
       el.classList.toggle('active', el.dataset.mode === store.settings.mode);
     });

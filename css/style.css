@@ -168,15 +168,6 @@
     background: rgba(200, 101, 77, .1);
     color: var(--accent);
   }
-  .train-info-line {
-    font-size: 12px; font-weight: 700; color: var(--accent2);
-    text-align: center; padding: 8px 12px; margin: 0 0 12px;
-    background: rgba(45, 125, 140, .06);
-    border: 1px solid rgba(45, 125, 140, .12);
-    border-radius: 10px;
-    min-height: 34px;
-    display: flex; align-items: center; justify-content: center;
-  }
 
   
   .stats-row {
@@ -331,11 +322,6 @@
     background: var(--input-focus);
   }
   .quiz-input:disabled { opacity: .55; }
-  .input-hint {
-    font-size: 12px; color: var(--muted); font-weight: 600;
-    text-align: center; margin: 7px 0 12px; min-height: 16px;
-  }
-
   .session-rate {
     margin-top: 11px; text-align: center;
     font-size: 12px; font-weight: 700; color: var(--muted);
