@@ -21,16 +21,19 @@
 <body>
 
 <header>
-  <button class="theme-btn theme-left" id="btn-theme" type="button" title="Тёмная тема" aria-label="Тёмная тема">🌙</button>
-  <div class="lang-switch" id="lang-switch" role="group" aria-label="Language / Язык">
-    <button class="flag-btn" type="button" data-lang="ru" title="Русский" aria-label="Русский">
-      <span aria-hidden="true">🇷🇺</span>
-    </button>
-    <button class="flag-btn" type="button" data-lang="en" title="English" aria-label="English">
-      <span aria-hidden="true">🇺🇸</span>
-    </button>
+  <div class="wrap-top">
+    <div class="wrap-tools">
+      <div class="lang-switch" id="lang-switch" role="group" aria-label="Language / Язык">
+        <button class="flag-btn" type="button" data-lang="ru" title="Русский" aria-label="Русский"><span>RU</span></button>
+        <button class="flag-btn" type="button" data-lang="en" title="English" aria-label="English"><span>US</span></button>
+      </div>
+      <button class="theme-btn" id="btn-theme" type="button" title="Тёмная тема" aria-label="Тёмная тема">🌙</button>
+    </div>
+    <div class="wrap-squares" aria-hidden="true"><i></i><i></i><i></i></div>
   </div>
+  <div class="wrap-word heb" dir="rtl">אלפבית</div>
   <div class="title" id="app-title" data-i18n="appTitle">Иврит · Алфавит</div>
+  <div class="wrap-rule"></div>
   <div class="tabs">
     <div class="tab active" id="tab-quiz" role="tab" data-i18n="tabQuiz">Квиз</div>
     <div class="tab" id="tab-alpha" role="tab" data-i18n="tabAlpha">Алфавит</div>
