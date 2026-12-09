@@ -9,7 +9,6 @@
     --card2: #faf3e7;
     --input-bg: #fffdf8;
     --input-focus: #ffffff;
-    --hud-new: #f4ecdd;
     --track: #eadfcd;
     --ok-bg: #f8fbf2;
     --bad-bg: #fdf3f0;
@@ -42,7 +41,6 @@
     --card2: #2d251d;
     --input-bg: #1b1611;
     --input-focus: #292219;
-    --hud-new: #322a20;
     --track: #3b2f24;
     --ok-bg: #1f2a1a;
     --bad-bg: #2c1c17;
@@ -64,18 +62,6 @@
   }
   html[data-theme="dark"] .flag-btn.active {
     box-shadow: 0 0 0 2px rgba(224, 138, 106, .3);
-  }
-  html[data-theme="dark"] .hud-letter.m-good {
-    background: rgba(156, 191, 114, .16);
-    border-color: rgba(156, 191, 114, .42);
-  }
-  html[data-theme="dark"] .hud-letter.m-mid {
-    background: rgba(111, 184, 194, .14);
-    border-color: rgba(111, 184, 194, .38);
-  }
-  html[data-theme="dark"] .hud-letter.m-low {
-    background: rgba(224, 117, 94, .12);
-    border-color: rgba(224, 117, 94, .34);
   }
   html[data-theme="dark"] .alpha-card.m-good { border-color: rgba(156, 191, 114, .5); }
   html[data-theme="dark"] .alpha-card.m-mid { border-color: rgba(111, 184, 194, .45); }
@@ -257,8 +243,8 @@
   .quiz-card {
     position: relative;
     background: var(--card); border: 1px solid var(--border);
-    border-radius: 26px; padding: 20px 18px 18px;
-    min-height: 224px;
+    border-radius: 26px; padding: 20px 18px 18px; margin-bottom: 12px;
+    min-height: 200px;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     text-align: center; box-shadow: var(--shadow);
     transition: border-color .25s, box-shadow .25s, background .25s;
@@ -271,7 +257,6 @@
     user-select: none;
   }
   html.script-cursive .quiz-glyph,
-  html.script-cursive .hud-letter,
   html.script-cursive .a-glyph,
   html.script-cursive .nikud-sign {
     font-family: var(--hebrew-cursive);
@@ -281,10 +266,8 @@
     line-height: 1.35;
     padding-bottom: .08em;
   }
-  html.script-cursive .hud-letter { font-size: 17px; line-height: 1.3; }
   html.script-cursive .a-glyph { font-size: 32px; line-height: 1.35; }
   html.nikud-on .quiz-glyph { line-height: 1.5; padding: .08em 0 .18em; }
-  html.nikud-on .hud-letter { line-height: 1.4; }
   html.nikud-on .a-glyph { line-height: 1.5; }
   .quiz-glyph.glyph-in { animation: glyphIn .3s cubic-bezier(.22,1,.36,1); }
   @keyframes glyphIn {
@@ -353,29 +336,6 @@
     text-align: center; margin: 7px 0 12px; min-height: 16px;
   }
 
-  
-  .hud {
-    display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
-    padding: 10px; background: var(--card2);
-    border: 1px solid var(--border); border-radius: 14px;
-  }
-  .hud-letter {
-    width: 30px; height: 34px;
-    display: flex; align-items: center; justify-content: center;
-    font-family: var(--hebrew); font-size: 19px; line-height: 1;
-    border-radius: 8px; border: 1px solid transparent;
-    color: var(--muted); background: transparent;
-    transition: all .25s; user-select: none;
-  }
-  .hud-letter.m-new { background: var(--hud-new); border-color: var(--border); color: var(--muted); }
-  .hud-letter.m-good { background: rgba(107, 142, 78, .14); border-color: rgba(107, 142, 78, .42); color: var(--olive); }
-  .hud-letter.m-mid  { background: rgba(45, 125, 140, .12); border-color: rgba(45, 125, 140, .36); color: var(--accent2); }
-  .hud-letter.m-low  { background: rgba(179, 65, 46, .1);  border-color: rgba(179, 65, 46, .3);  color: var(--danger); }
-  .hud-letter.current {
-    background: var(--input-focus) !important; color: var(--text) !important;
-    outline: 2px solid var(--accent); outline-offset: 1px;
-    transform: translateY(-1px);
-  }
   .session-rate {
     margin-top: 11px; text-align: center;
     font-size: 12px; font-weight: 700; color: var(--muted);

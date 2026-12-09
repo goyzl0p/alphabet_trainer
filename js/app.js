@@ -223,7 +223,6 @@
   const skipBtn = $('btn-skip');
   const autoCheckBtn = $('btn-autocheck');
   const checkBtn = $('btn-check');
-  const hud = $('hud');
   const sessionRate = $('session-rate');
   const alphaInfo = $('alpha-info');
   const alphaGridBasic = $('alpha-grid-basic');
@@ -260,8 +259,6 @@
       modeHintSound: 'Печатай звук буквы по-русски — например «б», «ш», «ц»',
       inputHintName: '⌨️ Русская раскладка · Enter не нужен',
       inputHintSound: '⌨️ Один звук · Enter не нужен',
-      placeholderName: 'имя буквы по-русски…',
-      placeholderSound: 'звук буквы по-русски…',
       score: 'Очки',
       streak: 'Серия',
       best: 'Рекорд',
@@ -298,7 +295,6 @@
       nikudOn: 'Никуд: вкл',
       nikudNameHint: 'Никуд доступен только в режиме «Звуки»',
       finalsNikudHint: 'С никудом софитные формы недоступны',
-      placeholderSyllable: 'слог по-русски…',
       inputHintSyllable: '⌨️ Согласная + гласная · Enter не нужен',
       modeHintSyllable: 'Печатай слог по-русски — например «ба», «ми»',
       modeHintManualName: 'Печатай имя буквы по-русски — затем Enter или «Проверить»',
@@ -320,8 +316,6 @@
       modeHintSound: 'Type the letter sound in Latin letters — e.g. “b”, “sh”, “ts”',
       inputHintName: '⌨️ Latin keyboard · no Enter needed',
       inputHintSound: '⌨️ One sound · no Enter needed',
-      placeholderName: 'letter name…',
-      placeholderSound: 'letter sound…',
       score: 'Score',
       streak: 'Streak',
       best: 'Best',
@@ -358,7 +352,6 @@
       nikudOn: 'Niqqud: on',
       nikudNameHint: 'Niqqud is available in “Sounds” mode only',
       finalsNikudHint: 'Final forms are unavailable with niqqud',
-      placeholderSyllable: 'syllable in Latin letters…',
       inputHintSyllable: '⌨️ Consonant + vowel · no Enter needed',
       modeHintSyllable: 'Type the syllable in Latin letters — e.g. “ba”, “mi”',
       modeHintManualName: 'Type the letter name in Latin letters — then press Enter or “Check”',
@@ -671,7 +664,6 @@
     quizAnswer.textContent = '';
 
     updateModeUI();
-    updateHud();
     updateStatsUI();
     updateHeader();
 
@@ -712,7 +704,6 @@
     beep(true);
     vibrate(25);
     updateStatsUI();
-    updateHud();
     updateHeader();
 
     if (session.streak >= 5 && session.streak % 5 === 0) {
@@ -761,7 +752,6 @@
     beep(false);
     vibrate(45);
     updateStatsUI();
-    updateHud();
     updateHeader();
 
     later(function () {
@@ -828,33 +818,10 @@
     progressText.textContent = mastered + ' / ' + p.length;
   }
 
-  function buildHud() {
-    hud.innerHTML = '';
-    pool().forEach(function (l) {
-      const el = document.createElement('div');
-      el.className = 'hud-letter';
-      el.dataset.key = l.key;
-      el.textContent = l.glyph;
-      hud.appendChild(el);
-    });
-    updateHud();
-  }
-
-  function updateHud() {
-    const kids = Array.prototype.slice.call(hud.children);
-    kids.forEach(function (el) {
-      const key = el.dataset.key;
-      el.classList.remove('m-new', 'm-good', 'm-mid', 'm-low', 'current');
-      el.classList.add(masteryClass(key));
-      if (current && current.key === key) el.classList.add('current');
-    });
-  }
-
   function updateModeUI() {
     const isName = store.settings.mode === 'name';
     const nikud = nikudActive();
     const autoCheck = !!store.settings.autoCheck;
-    quizInput.placeholder = t(nikud ? 'placeholderSyllable' : (isName ? 'placeholderName' : 'placeholderSound'));
     quizInput.lang = lang() === 'en' ? 'en' : 'ru';
     if (autoCheck) {
       modeHint.textContent = t(nikud ? 'modeHintSyllable' : (isName ? 'modeHintName' : 'modeHintSound'));
@@ -1069,7 +1036,6 @@
     store.settings.mode = mode;
     saveStore();
     srs = [];
-    buildHud();
     syncControls();
     startRound();
   }
@@ -1079,7 +1045,6 @@
     store.settings.finals = !store.settings.finals;
     saveStore();
     srs = [];
-    buildHud();
     syncControls();
     updateHeader();
     startRound();
@@ -1091,7 +1056,6 @@
     saveStore();
     applyScript();
     syncControls();
-    updateHud();
     updateHeader();
     if (!isQuizActive()) renderAlphabet();
   }
@@ -1102,7 +1066,6 @@
     saveStore();
     srs = [];
     applyScript();
-    buildHud();
     syncControls();
     updateHeader();
     startRound();
@@ -1201,7 +1164,6 @@
     srs = [];
     pausedLeft = null;
     applyLanguage();
-    buildHud();
     startRound();
     showToast(t('resetToast'));
   }
@@ -1307,7 +1269,6 @@
   
   initCursiveFont();
   applyTheme(currentTheme, false);
-  buildHud();
   applyLanguage();
   updateHeader();
   startRound();

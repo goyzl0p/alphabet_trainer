@@ -31,8 +31,10 @@
     </div>
     <div class="wrap-squares" aria-hidden="true"><i></i><i></i><i></i></div>
   </div>
-  <div class="wrap-word heb" dir="rtl">אלפבית</div>
-  <div class="title" id="app-title" data-i18n="appTitle">Иврит · Алфавит</div>
+  <div class="wrap-head">
+    <div class="title" id="app-title" data-i18n="appTitle">Иврит · Алфавит</div>
+    <div class="wrap-word heb" dir="rtl">אלפבית</div>
+  </div>
   <div class="wrap-rule"></div>
   <div class="tabs">
     <div class="tab active" id="tab-quiz" role="tab" data-i18n="tabQuiz">Квиз</div>
@@ -52,10 +54,19 @@
 
   <div class="train-info-line" id="mode-hint">Печатай имя буквы по-русски — ответ проверяется мгновенно</div>
 
-  <div class="stats-row">
-    <div class="stat"><div class="stat-num" id="stat-score">0</div><div class="stat-label" data-i18n="score">Очки</div></div>
-    <div class="stat"><div class="stat-num" id="stat-streak">0</div><div class="stat-label" data-i18n="streak">Серия</div></div>
-    <div class="stat"><div class="stat-num" id="stat-best">0</div><div class="stat-label" data-i18n="best">Рекорд</div></div>
+  <div class="quiz-card" id="quiz-card">
+    <div class="quiz-glyph" id="quiz-glyph" dir="rtl">א</div>
+    <div class="quiz-answer" id="quiz-answer"></div>
+  </div>
+
+  <input id="quiz-input" class="quiz-input" type="text"
+         autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+         enterkeyhint="done" lang="ru" dir="ltr">
+  <div class="input-hint" id="input-hint">⌨️ Русская раскладка · Enter не нужен</div>
+
+  <div class="quiz-actions">
+    <button class="audio-btn" id="btn-skip" type="button" data-i18n="showAnswer">Показать ответ</button>
+    <button class="audio-btn check-btn" id="btn-check" type="button" data-i18n="checkAnswer" style="display:none;">Проверить</button>
   </div>
 
   <div class="settings">
@@ -77,23 +88,12 @@
     <div class="timer-note" id="nikud-note" style="display:none;"></div>
   </div>
 
-  <div class="quiz-card" id="quiz-card">
-    <div class="quiz-glyph" id="quiz-glyph" dir="rtl">א</div>
-    <div class="quiz-answer" id="quiz-answer"></div>
+  <div class="stats-row">
+    <div class="stat"><div class="stat-num" id="stat-score">0</div><div class="stat-label" data-i18n="score">Очки</div></div>
+    <div class="stat"><div class="stat-num" id="stat-streak">0</div><div class="stat-label" data-i18n="streak">Серия</div></div>
+    <div class="stat"><div class="stat-num" id="stat-best">0</div><div class="stat-label" data-i18n="best">Рекорд</div></div>
   </div>
 
-  <div class="quiz-actions">
-    <button class="audio-btn" id="btn-skip" type="button" data-i18n="showAnswer">Показать ответ</button>
-    <button class="audio-btn check-btn" id="btn-check" type="button" data-i18n="checkAnswer" style="display:none;">Проверить</button>
-  </div>
-
-  <input id="quiz-input" class="quiz-input" type="text"
-         placeholder="имя буквы по-русски…"
-         autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-         enterkeyhint="done" lang="ru" dir="ltr">
-  <div class="input-hint" id="input-hint">⌨️ Русская раскладка · Enter не нужен</div>
-
-  <div class="hud" id="hud"></div>
   <div class="session-rate" id="session-rate">Точность сессии: —</div>
 </main>
 
