@@ -186,6 +186,11 @@
   }
 
   let store = loadStore();
+  let themeMode = (function () {
+    let v = null;
+    try { v = localStorage.getItem(LS_THEME); } catch (e) {}
+    return (v === 'light' || v === 'dark') ? v : 'system';
+  })();
   let currentTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
   function saveStore() {
     try { localStorage.setItem(LS_KEY, JSON.stringify(store)); } catch (e) {}
@@ -209,7 +214,10 @@
   const timerBtn = $('btn-timer');
   const timerControls = $('timer-controls');
   const timerNote = $('timer-note');
-  const themeBtn = $('btn-theme');
+  const settingsBtn = $('btn-settings');
+  const settingsSheet = $('settings-sheet');
+  const settingsClose = $('settings-close');
+  const themeSeg = $('theme-seg');
   const timerFill = $('timer-fill');
   const finalsBtn = $('btn-finals');
   const scriptBtn = $('btn-script');
@@ -264,8 +272,12 @@
       timerOff: 'Таймер: выкл',
       timerOn: 'Таймер: вкл',
       timerNote: 'Без таймера — отвечай в своём темпе',
-      themeDark: 'Тёмная тема',
-      themeLight: 'Светлая тема',
+      settingsTitle: 'Настройки',
+      themeTitle: 'Тема',
+      modeTitle: 'Режим',
+      themeLightShort: 'Светлая',
+      themeDarkShort: 'Тёмная',
+      themeSystem: 'Системная',
       showAnswer: 'Показать ответ',
       sessionAccuracyEmpty: 'Точность сессии: —',
       sessionAccuracy: 'Точность сессии: {rate}% · {c}/{t}',
@@ -311,8 +323,12 @@
       timerOff: 'Timer: off',
       timerOn: 'Timer: on',
       timerNote: 'No timer — answer at your own pace',
-      themeDark: 'Dark theme',
-      themeLight: 'Light theme',
+      settingsTitle: 'Settings',
+      themeTitle: 'Theme',
+      modeTitle: 'Mode',
+      themeLightShort: 'Light',
+      themeDarkShort: 'Dark',
+      themeSystem: 'System',
       showAnswer: 'Show answer',
       sessionAccuracyEmpty: 'Session accuracy: —',
       sessionAccuracy: 'Session accuracy: {rate}% · {c}/{t}',
@@ -657,6 +673,7 @@
 
   function focusInput() {
     if (!isQuizActive() || locked) return;
+    if (document.body.classList.contains('sheet-open')) return;
     try { quizInput.focus({ preventScroll: true }); }
     catch (e) { quizInput.focus(); }
   }
@@ -1062,28 +1079,41 @@
     renderAlphabet();
   }
 
-  function updateThemeButton() {
-    if (!themeBtn) return;
-    const dark = currentTheme === 'dark';
-    themeBtn.textContent = dark ? '☀️' : '🌙';
-    const label = t(dark ? 'themeLight' : 'themeDark');
-    themeBtn.title = label;
-    themeBtn.setAttribute('aria-label', label);
+  function updateThemeSeg() {
+    if (!themeSeg) return;
+    Array.prototype.forEach.call(themeSeg.children, function (b) {
+      b.classList.toggle('active', b.dataset.themeMode === themeMode);
+    });
   }
 
-  function applyTheme(theme, persist) {
-    currentTheme = theme === 'dark' ? 'dark' : 'light';
+  function applyTheme(mode, persist) {
+    themeMode = (mode === 'light' || mode === 'dark') ? mode : 'system';
+    currentTheme = themeMode === 'system'
+      ? ((window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light')
+      : themeMode;
     document.documentElement.setAttribute('data-theme', currentTheme);
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', currentTheme === 'dark' ? '#16120f' : '#f5ede0');
     if (persist) {
-      try { localStorage.setItem(LS_THEME, currentTheme); } catch (e) {}
+      try { localStorage.setItem(LS_THEME, themeMode); } catch (e) {}
     }
-    updateThemeButton();
+    updateThemeSeg();
   }
 
-  function toggleTheme() {
-    applyTheme(currentTheme === 'dark' ? 'light' : 'dark', true);
+  function openSheet(id) {
+    const el = $(id);
+    if (!el) return;
+    el.classList.add('show');
+    el.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('sheet-open');
+  }
+
+  function closeSheet(id) {
+    const el = $(id);
+    if (!el) return;
+    el.classList.remove('show');
+    el.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('sheet-open');
   }
 
   function updateLangButtons() {
@@ -1105,7 +1135,7 @@
 
     progressBar.title = t('masteredTitle');
     updateLangButtons();
-    updateThemeButton();
+    updateThemeSeg();
     updateModeUI();
     syncControls();
     updateStatsUI();
@@ -1164,7 +1194,23 @@
   scriptBtn.addEventListener('click', toggleScript);
   nikudBtn.addEventListener('click', toggleNikud);
   timerBtn.addEventListener('click', toggleTimer);
-  themeBtn.addEventListener('click', toggleTheme);
+  settingsBtn.addEventListener('click', function () { openSheet('settings-sheet'); });
+  settingsClose.addEventListener('click', function () { closeSheet('settings-sheet'); });
+  settingsSheet.addEventListener('click', function (e) {
+    if (e.target === this) closeSheet('settings-sheet');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeSheet('settings-sheet');
+  });
+  Array.prototype.forEach.call(themeSeg.children, function (b) {
+    b.addEventListener('click', function () { applyTheme(b.dataset.themeMode, true); });
+  });
+  if (window.matchMedia) {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const onScheme = function () { if (themeMode === 'system') applyTheme('system', false); };
+    if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onScheme);
+    else if (typeof mq.addListener === 'function') mq.addListener(onScheme);
+  }
   sortBtn.addEventListener('click', cycleSort);
 
   quizInput.addEventListener('input', onInput);
@@ -1237,7 +1283,7 @@
 
   
   initCursiveFont();
-  applyTheme(currentTheme, false);
+  applyTheme(themeMode, false);
   applyLanguage();
   updateHeader();
   startRound();

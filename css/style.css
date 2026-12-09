@@ -27,6 +27,7 @@
     --toast-text: #ffffff;
     --shadow: 0 8px 28px rgba(150, 110, 60, .14);
     --shadow-soft: 0 4px 14px rgba(150, 110, 60, .07);
+    --overlay: rgba(61, 53, 40, .45);
     --hebrew: "Noto Serif Hebrew", "Frank Ruhl Libre", "David Libre", "Noto Serif Hebrew", "Noto Sans Hebrew",
               "Times New Roman", "DejaVu Sans", serif;
     --hebrew-cursive: "Gveret Levin", var(--hebrew);
@@ -59,6 +60,7 @@
     --toast-text: #1a1510;
     --shadow: 0 8px 28px rgba(0, 0, 0, .45);
     --shadow-soft: 0 4px 14px rgba(0, 0, 0, .3);
+    --overlay: rgba(0, 0, 0, .65);
   }
   html[data-theme="dark"] .flag-btn.active {
     box-shadow: 0 0 0 2px rgba(224, 138, 106, .3);
@@ -81,6 +83,7 @@
     background: radial-gradient(120% 60% at 50% 0%, var(--bg-glow) 0%, var(--bg) 55%, var(--bg2) 100%);
     padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   }
+  body.sheet-open { overflow: hidden; }
   header {
     position: sticky; top: 0; z-index: 10;
     background: var(--header-bg);
@@ -96,7 +99,7 @@
     position: absolute; top: 10px; right: 12px; z-index: 2;
     display: flex; gap: 4px;
   }
-  .flag-btn, .theme-btn {
+  .flag-btn, .tool-btn {
     width: 32px; height: 25px; padding: 0;
     border: 1px solid var(--border); border-radius: 6px;
     background: var(--card); color: var(--text); cursor: pointer;
@@ -105,12 +108,11 @@
     font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
     transition: opacity .2s, box-shadow .2s, transform .15s, border-color .2s;
   }
-  .theme-btn { font-size: 15px; }
   .theme-left {
     position: absolute; top: 10px; left: 12px; z-index: 2;
   }
   .flag-btn { opacity: .42; }
-  .flag-btn:active, .theme-btn:active { transform: scale(.94); }
+  .flag-btn:active, .tool-btn:active { transform: scale(.94); }
   .flag-btn.active {
     opacity: 1; border-color: var(--accent);
     box-shadow: 0 0 0 2px rgba(200, 101, 77, .2);
@@ -189,10 +191,6 @@
   }
 
   
-  .settings {
-    background: var(--card2); border: 1px solid var(--border);
-    border-radius: 18px; padding: 12px 14px 12px; margin-bottom: 14px;
-  }
   .setting-row {
     display: flex; align-items: center; justify-content: space-between;
     gap: 10px; font-size: 13px; font-weight: 700; color: var(--text);
@@ -322,6 +320,54 @@
     background: var(--input-focus);
   }
   .quiz-input:disabled { opacity: .55; }
+  .sheet {
+    position: fixed; inset: 0; background: var(--overlay);
+    display: none; align-items: flex-end; justify-content: center;
+    z-index: 70; backdrop-filter: blur(3px);
+  }
+  .sheet.show { display: flex; animation: fadeIn .18s; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .sheet-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px 20px 0 0; width: 100%; max-width: 520px;
+    max-height: 94vh; display: flex; flex-direction: column;
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+    box-shadow: var(--shadow);
+    animation: sheetUp .2s cubic-bezier(.22,1,.36,1);
+  }
+  @keyframes sheetUp {
+    from { transform: translateY(24px); opacity: .6; }
+    to { transform: none; opacity: 1; }
+  }
+  .sheet-head {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 16px; font-weight: 800; color: var(--text); margin-bottom: 12px;
+  }
+  .sheet-close {
+    background: none; border: none; color: var(--muted);
+    font-size: 18px; padding: 4px 8px; cursor: pointer; min-height: 32px;
+  }
+  .sheet-body { overflow-y: auto; flex: 1; min-height: 0; }
+  .sheet-section-title {
+    font-size: 10px; text-transform: uppercase; letter-spacing: .7px;
+    color: var(--muted); font-weight: 800; margin: 14px 0 6px;
+  }
+  .sheet-body > .sheet-section-title:first-child { margin-top: 0; }
+  .seg {
+    display: flex; gap: 3px; background: var(--card2);
+    border: 1px solid var(--border); border-radius: 11px; padding: 3px;
+  }
+  .seg button {
+    flex: 1; background: none; border: none; color: var(--muted);
+    border-radius: 8px; padding: 8px 6px; font-size: 11px; font-weight: 700;
+    cursor: pointer; min-height: 34px;
+  }
+  .seg button.active { background: var(--card); color: var(--accent); box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  @media (min-width: 600px) {
+    .sheet { align-items: center; }
+    .sheet-card { border-radius: 20px; max-height: 80vh; }
+  }
+
   .session-rate {
     margin-top: 11px; text-align: center;
     font-size: 12px; font-weight: 700; color: var(--muted);

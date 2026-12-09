@@ -27,7 +27,7 @@
         <button class="flag-btn" type="button" data-lang="ru" title="Русский" aria-label="Русский"><span>RU</span></button>
         <button class="flag-btn" type="button" data-lang="en" title="English" aria-label="English"><span>US</span></button>
       </div>
-      <button class="theme-btn" id="btn-theme" type="button" title="Тёмная тема" aria-label="Тёмная тема">🌙</button>
+      <button class="tool-btn" id="btn-settings" type="button" title="Настройки" aria-label="Настройки">⚙️</button>
     </div>
     <div class="wrap-squares" aria-hidden="true"><i></i><i></i><i></i></div>
   </div>
@@ -66,25 +66,6 @@
     <button class="audio-btn check-btn" id="btn-check" type="button" data-i18n="checkAnswer" style="display:none;">Проверить</button>
   </div>
 
-  <div class="settings">
-    <div id="timer-controls">
-      <div class="setting-row">
-        <label for="time-limit"><span data-i18n="timePerLetter">Время на букву:</span> <b id="time-label">4.0 с</b></label>
-        <input id="time-limit" type="range" min="1" max="10" step="0.5" value="4">
-      </div>
-      <div class="timer-track"><div class="timer-fill" id="timer-fill"></div></div>
-    </div>
-    <div class="timer-note" id="timer-note" data-i18n="timerNote">Без таймера — отвечай в своём темпе</div>
-    <div class="settings-btns">
-      <button class="toggle-btn" id="btn-finals" type="button">Софитные: выкл</button>
-      <button class="toggle-btn" id="btn-script" type="button">Шрифт: печатный</button>
-      <button class="toggle-btn" id="btn-nikud" type="button">Никуд: выкл</button>
-      <button class="toggle-btn" id="btn-timer" type="button">Таймер: выкл</button>
-      <button class="toggle-btn" id="btn-autocheck" type="button">Автопринятие: вкл</button>
-    </div>
-    <div class="timer-note" id="nikud-note" style="display:none;"></div>
-  </div>
-
   <div class="stats-row">
     <div class="stat"><div class="stat-num" id="stat-score">0</div><div class="stat-label" data-i18n="score">Очки</div></div>
     <div class="stat"><div class="stat-num" id="stat-streak">0</div><div class="stat-label" data-i18n="streak">Серия</div></div>
@@ -112,6 +93,41 @@
 
   <div class="alpha-tip" data-i18n="alphaTip">Цвет рамки показывает точность твоих ответов по этой букве.</div>
 </main>
+
+<div class="sheet" id="settings-sheet" aria-hidden="true">
+  <div class="sheet-card" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <span data-i18n="settingsTitle">Настройки</span>
+      <button class="sheet-close" id="settings-close" type="button" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="sheet-section-title" data-i18n="themeTitle">Тема</div>
+      <div class="seg" id="theme-seg">
+        <button type="button" data-theme-mode="light" data-i18n="themeLightShort">Светлая</button>
+        <button type="button" data-theme-mode="dark" data-i18n="themeDarkShort">Тёмная</button>
+        <button type="button" data-theme-mode="system" data-i18n="themeSystem">Системная</button>
+      </div>
+
+      <div class="sheet-section-title" data-i18n="modeTitle">Режим</div>
+      <div id="timer-controls">
+        <div class="setting-row">
+          <label for="time-limit"><span data-i18n="timePerLetter">Время на букву:</span> <b id="time-label">4.0 с</b></label>
+          <input id="time-limit" type="range" min="1" max="10" step="0.5" value="4">
+        </div>
+        <div class="timer-track"><div class="timer-fill" id="timer-fill"></div></div>
+      </div>
+      <div class="timer-note" id="timer-note" data-i18n="timerNote">Без таймера — отвечай в своём темпе</div>
+      <div class="settings-btns">
+        <button class="toggle-btn" id="btn-finals" type="button">Софитные: выкл</button>
+        <button class="toggle-btn" id="btn-script" type="button">Шрифт: печатный</button>
+        <button class="toggle-btn" id="btn-nikud" type="button">Никуд: выкл</button>
+        <button class="toggle-btn" id="btn-timer" type="button">Таймер: выкл</button>
+        <button class="toggle-btn" id="btn-autocheck" type="button">Автопринятие: вкл</button>
+      </div>
+      <div class="timer-note" id="nikud-note" style="display:none;"></div>
+    </div>
+  </div>
+</div>
 
 <footer>
   <button class="reset-btn" id="btn-reset" type="button" data-i18n="reset">Сбросить прогресс</button>

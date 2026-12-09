@@ -130,7 +130,6 @@ button, input, select, textarea { font-family: inherit; }
   border-color: var(--accent);
   box-shadow: none;
 }
-.wrap-tools .theme-btn,
 .wrap-tools .tool-btn {
   position: static;
   width: 32px;
